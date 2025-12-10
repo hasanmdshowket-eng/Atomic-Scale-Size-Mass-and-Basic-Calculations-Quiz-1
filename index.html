@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 4 Science: Atomic Scale Exam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Typography */
+        body { font-family: 'Times New Roman', Times, serif; }
+        .font-sans-serif { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+        /* Smooth Scroll & Selection */
+        html { scroll-behavior: smooth; }
+        ::selection { background: #6366f1; color: white; }
+
+        /* Card Interactions */
+        .question-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 6px solid transparent;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border-left-color: #6366f1;
+        }
+
+        /* Radio Inputs */
+        input[type="radio"] {
+            accent-color: #4f46e5;
+            width: 1.25em;
+            height: 1.25em;
+            cursor: pointer;
+        }
+
+        /* THE FIX: CSS Grid Transition for Hints */
+        .hint-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease-out;
+        }
+        .hint-wrapper.open {
+            grid-template-rows: 1fr;
+        }
+        .hint-inner {
+            overflow: hidden;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            margin: 1rem 0;
+            background-color: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+        .data-table th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: bold;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        /* Graph Bars */
+        .bar-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 160px;
+            border-bottom: 2px solid #94a3b8;
+            padding-bottom: 0;
+            margin: 1.5rem 0;
+        }
+        .bar {
+            width: 60px;
+            transition: height 1s ease-out;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+        .bar:hover { opacity: 0.9; }
+        .bar-label {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 min-h-screen text-slate-800 pb-24">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-t-4 border-indigo-600">
+        <div class="max-w-5xl mx-auto px-6 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-indigo-900 tracking-tight">Grade 4 Science</h1>
+                    <div class="flex items-center space-x-2 text-slate-600 mt-1">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-0.5 rounded-full font-bold uppercase">Exam</span>
+                        <span>Atomic Scale: Size, Mass, & Calc</span>
+                    </div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="studentName" placeholder="Student Name" class="font-sans-serif border border-slate-200 p-2 rounded-lg w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <input type="text" id="studentNumber" placeholder="ID Number" class="font-sans-serif border border-slate-200 p-2 rounded-lg w-full sm:w-32 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 space-y-10">
+        
+        <!-- Instructions -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full -mr-16 -mt-16 z-0"></div>
+            <div class="relative z-10">
+                <h2 class="text-xl font-bold mb-3 flex items-center text-slate-800">
+                    <i class="fas fa-clipboard-check text-indigo-500 mr-2"></i> Instructions
+                </h2>
+                <ul class="grid md:grid-cols-2 gap-2 text-slate-600 text-lg">
+                    <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i> Section 1: 25 Multiple Choice Questions</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i> Section 2: 10 Open-Ended Questions</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i> Use "Guided Learning" for hints</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i> Passing Score: 80% (40/50)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECTION 1: MCQs -->
+        <section id="section1">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="bg-indigo-600 text-white font-bold px-4 py-2 rounded-lg shadow-md text-xl">Section 1</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Multiple Choice Questions</h2>
+                    <p class="text-slate-500 text-sm">Select the best answer. (25 Questions)</p>
+                </div>
+            </div>
+            
+            <div id="mcq-container" class="space-y-6">
+                <!-- Questions injected via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: Open Ended -->
+        <section id="section2">
+            <div class="flex items-center space-x-4 mb-8 pt-8 border-t border-slate-200">
+                <div class="bg-pink-600 text-white font-bold px-4 py-2 rounded-lg shadow-md text-xl">Section 2</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Open-Ended Questions</h2>
+                    <p class="text-slate-500 text-sm">Provide short, precise answers. (10 Questions)</p>
+                </div>
+            </div>
+            
+            <div id="open-container" class="space-y-6">
+                <!-- Questions injected via JS -->
+            </div>
+        </section>
+
+        <!-- Submit -->
+        <div class="flex justify-center pt-10 pb-10">
+            <button onclick="calculateScore()" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-indigo-600 font-sans-serif rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 hover:bg-indigo-700 shadow-xl hover:shadow-2xl hover:-translate-y-1">
+                <span class="mr-2 text-xl">Submit Examination</span>
+                <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-12 border-t-4 border-indigo-500">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <p class="font-serif italic text-lg text-slate-300">"Science is a way of thinking much more than it is a body of knowledge."</p>
+            <p class="text-sm mt-4">&copy; 2025 MD Showket Hasan | Grade 4 Science Curriculum</p>
+        </div>
+    </footer>
+
+    <!-- Results Modal -->
+    <div id="gradingModal" class="fixed inset-0 bg-slate-900/80 hidden items-center justify-center z-50 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl m-4 overflow-hidden transform transition-all scale-100">
+            <div class="bg-indigo-600 p-6 text-white text-center relative">
+                <h2 class="text-3xl font-bold">Performance Report</h2>
+                <p id="modalStudentName" class="text-indigo-100 mt-1 font-sans-serif">Student: --</p>
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-8">
+                <div class="flex flex-col items-center justify-center mb-8">
+                    <div class="relative w-40 h-40">
+                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                            <path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                            <path id="scoreCircle" class="text-indigo-600 drop-shadow-lg" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="finalScore" class="text-4xl font-extrabold text-slate-800">0%</span>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-indigo-50 p-4 rounded-xl text-center border border-indigo-100">
+                        <div class="text-indigo-900 font-bold text-sm uppercase tracking-wide mb-1">MCQ Section</div>
+                        <div id="scoreS1" class="text-2xl font-bold text-indigo-600">--/25</div>
+                    </div>
+                    <div class="bg-pink-50 p-4 rounded-xl text-center border border-pink-100">
+                        <div class="text-pink-900 font-bold text-sm uppercase tracking-wide mb-1">Open Ended</div>
+                        <div id="scoreS2" class="text-2xl font-bold text-pink-600">--/10</div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="downloadReport()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center justify-center font-sans-serif">
+                        <i class="fas fa-file-word mr-3"></i> Download Detailed Grading Report (.docx)
+                    </button>
+                    <button onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3 px-6 rounded-xl transition-all font-sans-serif">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA SOURCE ---
+        const examData = {
+            mcq: [
+                { id: 1, q: "Based on scientific classification, why are atoms considered 'non-living'?", options: ["Because they are too small to see.", "Because they do not eat, grow, or reproduce.", "Because they are found inside rocks.", "Because they move very fast."], ans: 1, hint: "Think about the three main things living animals and plants do that a rock cannot do." },
+                { id: 2, q: "Which of the following best describes the size of a typical atom?", options: ["0.1 millimeter (mm)", "0.1 nanometer (nm)", "1.0 centimeter (cm)", "10 nanometers (nm)"], ans: 1, hint: "Recall the specific unit of measurement used for things smaller than a cell. It starts with 'n'." },
+                { id: 3, q: "Arrange from smallest to largest:", options: ["Cell → Atom → Molecule", "Atom → Molecule → Cell", "Molecule → Cell → Atom", "Atom → Cell → Molecule"], ans: 1, hint: "Atoms join to make molecules, molecules build cells." },
+                { id: 4, q: "True or False: Everything around you, including water and your desk, is made of atoms.", options: ["True", "False", "Only non-living things", "Only living things"], ans: 0, hint: "Look at the 'Fun Fact' in your study notes regarding matter." },
+                { id: 5, q: "Which element has a Mass Number of 1?", options: ["Carbon", "Oxygen", "Hydrogen", "Gold"], ans: 2, hint: "This is the lightest element in our study chart." },
+                { id: 6, q: "If you hold a drop of water, are you holding atoms?", options: ["No, water is liquid", "Yes, only if frozen", "Yes, made of H and O atoms", "No, atoms are only solids"], ans: 2, hint: "Everything is made of atoms, regardless of state (solid, liquid, gas)." },
+                { id: 7, q: "What is the approximate width of the animal cell discussed in notes?", options: ["10 nm", "100 nm", "10,000 nm", "0.1 nm"], ans: 2, hint: "This structure is huge compared to an atom. It is in the thousands range." },
+                { id: 8, q: "List elements from lightest to heaviest:", options: ["O → C → H", "H → C → O", "C → H → O", "H → O → C"], ans: 1, hint: "Check mass numbers: H=1, C=12, O=16." },
+                { id: 9, q: "What happens if you put 100 atoms together?", options: ["They become alive", "They disappear", "They form a larger structure", "They turn to energy"], ans: 2, hint: "Atoms are building blocks. Stacking them creates a structure." },
+                { id: 10, q: "Why is Oxygen 'heavier' than Carbon?", options: ["It is a gas", "Mass # 16 vs 12", "We breathe it", "Same weight"], ans: 1, hint: "'Heavier' in atomic terms means having a higher Mass Number." },
+                { id: 11, q: "Which math operation finds how many atoms fit in a cell?", options: ["Addition", "Subtraction", "Multiplication", "Division"], ans: 3, hint: "You are splitting a big size into small parts." },
+                { id: 12, q: "What does '12' represent for Carbon?", options: ["Size in nm", "Mass Number", "Number of cells", "Age"], ans: 1, hint: "Distinguish between 'Size' (width) and 'Mass' (weight)." },
+                { id: 13, q: "Do atoms have the ability to think?", options: ["Yes", "No, they are non-living", "Only Carbon", "Only Oxygen"], ans: 1, hint: "If they cannot eat or grow, can they have a brain?" },
+                // Analytical
+                { id: 14, type: "table", q: "Analyze the table. Which Cell allows exactly 200,000 atoms to fit across it? (Atom = 0.1 nm)", tableData: {headers:["Cell Name","Width (nm)"], rows:[["Cell A","10,000"],["Cell B","20,000"],["Cell C","30,000"]]}, options: ["Cell A", "Cell B", "Cell C", "None"], ans: 1, hint: "Formula: Width ÷ 0.1. Hint: Dividing by 0.1 adds a zero." },
+                { id: 15, q: "Which group represents a total mass of 48?", options: ["4 Carbon atoms (4×12)", "3 Oxygen atoms (3×16)", "48 Hydrogen atoms (48×1)", "All of them"], ans: 3, hint: "Calculate the total for each group. Do they equal the same?" },
+                { id: 16, q: "A 'Zig' particle is 0.5 nm. How many fit in a 5,000 nm cell?", options: ["1,000", "2,500", "10,000", "50,000"], ans: 2, hint: "5,000 ÷ 0.5. (Dividing by 0.5 is doubling)." },
+                { id: 17, q: "Scale Balance: Left = 1 Oxygen (16). How many Hydrogens (1) needed on Right to balance?", options: ["1", "12", "16", "20"], ans: 2, hint: "You need the total mass on the right to equal 16." },
+                { id: 18, q: "Compare: A) 2 Carbon (2x12) vs B) 20 Hydrogen (20x1).", options: ["A is heavier", "B is heavier", "Equal", "A is 40"], ans: 0, hint: "Solve: 24 vs 20." },
+                { id: 19, q: "Cell shrinks to 100 nm. Atom is 0.1 nm. How many fit?", options: ["10", "100", "1,000", "10,000"], ans: 2, hint: "100 ÷ 0.1. Move decimal one step right." },
+                { id: 20, q: "Combine 1 Carbon (12) + 1 Oxygen (16). Total mass?", options: ["18", "28", "38", "192"], ans: 1, hint: "Simple addition: 12 + 16." },
+                { id: 21, q: "If a cell grows from 10k to 20k nm, how many EXTRA atoms fit?", options: ["10,000", "50,000", "100,000", "200,000"], ans: 2, hint: "Calculate atoms for new size, subtract old size." },
+                { id: 22, type: "graph", q: "Which bar represents 2 Oxygen atoms?", graphData: [ {label:"A (Mass 32)", h:100, col:"bg-blue-400"}, {label:"B (Mass 24)", h:75, col:"bg-purple-400"}, {label:"C (Mass 2)", h:10, col:"bg-gray-400"} ], options: ["Bar A", "Bar B", "Bar C", "All equal"], ans: 0, hint: "2 x 16 = 32. Look for the tallest bar." },
+                { id: 23, q: "Pattern: 1C=12, 2C=24. How many Carbons for mass 60?", options: ["4", "5", "6", "10"], ans: 1, hint: "60 ÷ 12 OR count up by 12s." },
+                { id: 24, q: "Nano-Ruler is 5 nm long. How many 0.1 nm atoms cover it?", options: ["5", "50", "500", "0.5"], ans: 1, hint: "5 ÷ 0.1." },
+                { id: 25, q: "Ratio: 1 Carbon (12) needs how many Hydrogens (1) to balance?", options: ["1", "6", "12", "24"], ans: 2, hint: "How many 1s does it take to equal 12?" }
+            ],
+            open: [
+                { id: 26, q: "Table Data: Cell Z is 45,000 nm. Atom is 0.1 nm. Calculate number of atoms.", hint: "Take 45,000 and divide by 0.1.", keywords: ["450000", "450,000"] },
+                { id: 27, q: "Element with LEAST mass: Hydrogen (1), Carbon (12), Oxygen (16).", hint: "Look for the lowest number.", keywords: ["hydrogen", "h"] },
+                { id: 28, q: "Calculate Total Mass: 1 Carbon + 2 Oxygens (Data: C=12, O=16).", hint: "Math: 12 + 16 + 16.", keywords: ["44"] },
+                { id: 29, q: "Super-Cell > 40,000 nm. Is a cell with width 35,000 nm a Super-Cell? (Yes/No)", hint: "Is 35,000 greater than 40,000?", keywords: ["no"] },
+                { id: 30, q: "True or False: Atoms consume energy and reproduce.", hint: "Compare properties to definition of living.", keywords: ["false"] },
+                { id: 31, q: "Scaling Chain: Atom -> ________ -> Cell.", hint: "What structure comes between an atom and a cell?", keywords: ["molecule", "molecules"] },
+                { id: 32, q: "Bucket A (5 Carbons) vs Bucket B (5 Hydrogens). Which is heavier?", hint: "Compare 5x12 vs 5x1.", keywords: ["bucket a", "carbon", "a"] },
+                { id: 33, q: "Atom size doubles to 0.2 nm. Cell is 10,000 nm. How many fit?", hint: "10,000 ÷ 0.2.", keywords: ["50000", "50,000"] },
+                { id: 34, q: "Solve X: X * 1 = 15.", hint: "What number times 1 equals 15?", keywords: ["15"] },
+                { id: 35, q: "Mega-Cell (50,000) is how many times bigger than Mini-Cell (5,000)?", hint: "Cancel out the zeros.", keywords: ["10", "ten"] }
+            ]
+        };
+
+        // --- RENDER ENGINE ---
+        function initExam() {
+            // Render MCQs
+            const mcqContainer = document.getElementById('mcq-container');
+            examData.mcq.forEach((item, index) => {
+                let content = '';
+                
+                // Content Injection for Tables/Graphs
+                if(item.type === 'table') {
+                    content += `<div class="overflow-x-auto"><table class="data-table"><thead><tr>${item.tableData.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${item.tableData.rows.map(r=>`<tr>${r.map(d=>`<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+                } else if (item.type === 'graph') {
+                    content += `<div class="bar-container">${item.graphData.map(b => `<div class="text-center"><div class="bar ${b.col}" style="height:${b.h}%"><span class="bar-value">${b.label.split(' ')[2]||''}</span></div><div class="bar-label text-xs">${b.label}</div></div>`).join('')}</div>`;
+                }
+
+                // Options
+                const optionsHTML = item.options.map((opt, i) => `
+                    <label class="flex items-center space-x-3 p-3 rounded-lg hover:bg-indigo-50 cursor-pointer border border-transparent hover:border-indigo-100 transition-colors">
+                        <input type="radio" name="q${item.id}" value="${i}">
+                        <span class="text-lg">${opt}</span>
+                    </label>
+                `).join('');
+
+                const html = `
+                <div class="question-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative" id="card-q${item.id}">
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-300 bg-slate-50 px-2 py-1 rounded">Q${item.id}</span>
+                    <p class="text-xl font-bold mb-4 text-slate-800">${item.id}. ${item.q}</p>
+                    ${content}
+                    <div class="space-y-2 mb-4">${optionsHTML}</div>
+                    
+                    <!-- HINT UI FIX -->
+                    <div>
+                        <button onclick="toggleHint('h${item.id}')" class="text-sm text-indigo-500 font-bold hover:text-indigo-700 flex items-center focus:outline-none transition-colors">
+                            <i class="far fa-lightbulb mr-2"></i> Guided Learning Hint
+                        </button>
+                        <div id="h${item.id}" class="hint-wrapper">
+                            <div class="hint-inner">
+                                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded mt-3 text-yellow-800 text-sm">
+                                    ${item.hint}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                mcqContainer.insertAdjacentHTML('beforeend', html);
+            });
+
+            // Render Open Ended
+            const openContainer = document.getElementById('open-container');
+            examData.open.forEach(item => {
+                const html = `
+                <div class="question-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100 border-l-4 border-l-pink-500 relative">
+                    <span class="absolute top-4 right-4 text-xs font-bold text-pink-200">Q${item.id}</span>
+                    <p class="text-lg font-bold mb-4 text-slate-800">${item.id}. ${item.q}</p>
+                    <input type="text" id="q${item.id}" placeholder="Type your answer..." class="w-full font-sans-serif bg-slate-50 border-b-2 border-slate-300 p-3 focus:outline-none focus:border-pink-500 focus:bg-white transition-colors text-lg">
+                    
+                    <div class="mt-4">
+                        <button onclick="toggleHint('h${item.id}')" class="text-sm text-pink-500 font-bold hover:text-pink-700 flex items-center focus:outline-none transition-colors">
+                            <i class="far fa-lightbulb mr-2"></i> Guided Learning Hint
+                        </button>
+                        <div id="h${item.id}" class="hint-wrapper">
+                            <div class="hint-inner">
+                                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded mt-3 text-yellow-800 text-sm">
+                                    ${item.hint}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                openContainer.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // --- INTERACTION ---
+        function toggleHint(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('open');
+        }
+
+        function calculateScore() {
+            let s1 = 0, s2 = 0;
+            
+            // Grade MCQs
+            examData.mcq.forEach(q => {
+                const sel = document.querySelector(`input[name="q${q.id}"]:checked`);
+                if(sel && parseInt(sel.value) === q.ans) s1++;
+            });
+
+            // Grade Open Ended
+            examData.open.forEach(q => {
+                const inp = document.getElementById(`q${q.id}`);
+                if(inp) {
+                    const val = inp.value.trim().toLowerCase().replace(/,/g, ''); // Remove commas for numbers
+                    // Check if any keyword matches
+                    if(q.keywords.some(k => val === k || val.includes(k))) s2++;
+                }
+            });
+
+            // Update Modal
+            const name = document.getElementById('studentName').value || "Student";
+            document.getElementById('modalStudentName').innerText = `Student: ${name}`;
+            document.getElementById('scoreS1').innerText = `${s1}/25`;
+            document.getElementById('scoreS2').innerText = `${s2}/10`;
+            
+            const total = Math.round(((s1 + s2) / 35) * 100);
+            document.getElementById('finalScore').innerText = `${total}%`;
+            
+            // Animate Circle
+            const circle = document.getElementById('scoreCircle');
+            const circumference = 100; // dasharray is 100
+            const offset = circumference - (total / 100 * circumference);
+            circle.style.strokeDasharray = `${total}, 100`;
+            
+            document.getElementById('gradingModal').classList.remove('hidden');
+            document.getElementById('gradingModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('gradingModal').classList.add('hidden');
+            document.getElementById('gradingModal').classList.remove('flex');
+        }
+
+        function downloadReport() {
+            const name = document.getElementById('studentName').value || "Student";
+            const date = new Date().toLocaleDateString();
+            
+            // Generate detailed report HTML
+            let reportContent = `
+                <html><head><style>body{font-family:'Times New Roman'} .wrong{color:red} .correct{color:green}</style></head><body>
+                <h1>Exam Report: ${name}</h1><p>Date: ${date}</p><hr>
+                <h2>Section 1: MCQ Results</h2>
+            `;
+            
+            examData.mcq.forEach(q => {
+                const sel = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const userAns = sel ? q.options[sel.value] : "No Answer";
+                const isCorrect = sel && parseInt(sel.value) === q.ans;
+                reportContent += `<p><strong>Q${q.id}:</strong> ${q.q}<br>Your Answer: <span class="${isCorrect?'correct':'wrong'}">${userAns}</span><br>Correct: ${q.options[q.ans]}</p>`;
+            });
+
+            reportContent += `<h2>Section 2: Open Ended Results</h2>`;
+            examData.open.forEach(q => {
+                const val = document.getElementById(`q${q.id}`).value;
+                reportContent += `<p><strong>Q${q.id}:</strong> ${q.q}<br>Your Answer: ${val}<br>Key Keywords: ${q.keywords.join(', ')}</p>`;
+            });
+
+            reportContent += `</body></html>`;
+
+            const blob = new Blob(['\ufeff', reportContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Science_Report_${name.replace(/ /g,'_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', initExam);
+
+    </script>
+</body>
+</html>
